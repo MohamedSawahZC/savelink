@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Save videos and audio from YouTube, TikTok, Instagram, X and 1,000+ sites. Free, open source, no ads.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#5B4BFF">
+  <title>SaveLink</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%235B4BFF'/><stop offset='1' stop-color='%2300C2A8'/></linearGradient></defs><rect width='32' height='32' rx='9' fill='url(%23g)'/><path d='M16 8v12m-5.5-5.5L16 20l5.5-5.5M10 24.5h12' stroke='white' stroke-width='2.8' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <header class="bar">
+    <a class="brand" href="./">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="mk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5B4BFF"/><stop offset="1" stop-color="#00C2A8"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#mk)"/><path d="M16 8v12m-5.5-5.5L16 20l5.5-5.5M10 24.5h12" stroke="#fff" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      SaveLink
+    </a>
+    <div id="lang" class="lang"></div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1 data-i18n="headline">Paste a link. Get the file.</h1>
+      <p class="lede" data-i18n="lede">Save videos and music from your favourite sites in seconds. Free, no ads, no sign-up.</p>
+
+      <form id="paste" class="capsule" autocomplete="off">
+        <label for="url" class="sr-only" data-i18n="urlLabel">Video link</label>
+        <input id="url" name="url" type="url" inputmode="url" required placeholder="https://" dir="ltr">
+        <button id="pasteBtn" class="ghost" type="button" hidden data-i18n="paste">Paste</button>
+        <button id="check" class="primary" type="submit" data-i18n="check">Let's go</button>
+      </form>
+
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+
+      <ul class="sites" aria-label="Supported sites">
+        <li>YouTube</li><li>TikTok</li><li>Instagram</li><li>X</li><li>Facebook</li><li>SoundCloud</li>
+        <li class="more" data-i18n="sitesMore">+1,000 more</li>
+      </ul>
+    </section>
+
+    <section id="result" class="card" hidden>
+      <div class="media">
+        <img id="thumb" class="thumb" alt="" hidden>
+        <div class="meta">
+          <span id="site" class="badge"></span>
+          <h2 id="title" dir="auto"></h2>
+          <p id="count" class="count" hidden></p>
+        </div>
+      </div>
+
+      <fieldset class="kind">
+        <legend class="sr-only" data-i18n="formatLabel">Format</legend>
+        <label>
+          <input type="radio" name="kind" value="video" checked>
+          <span><b data-i18n="video">Video</b><small data-i18n="videoHint">MP4, plays anywhere</small></span>
+        </label>
+        <label>
+          <input type="radio" name="kind" value="audio">
+          <span><b data-i18n="audio">Audio</b><small data-i18n="audioHint">MP3, music and podcasts</small></span>
+        </label>
+      </fieldset>
+
+      <div id="qualityRow" class="quality">
+        <span data-i18n="quality">Quality</span>
+        <div id="height"></div>
+      </div>
+
+      <button id="download" class="primary big" type="button" data-i18n="download">Download</button>
+    </section>
+
+    <section class="steps">
+      <h2 data-i18n="howTitle">How it works</h2>
+      <ol>
+        <li><b data-i18n="step1">Copy the link</b><span data-i18n="step1Body">Tap Share on any video and copy its link.</span></li>
+        <li><b data-i18n="step2">Paste it here</b><span data-i18n="step2Body">We find the video and show what you can save.</span></li>
+        <li><b data-i18n="step3">Save it</b><span data-i18n="step3Body">Pick video or audio. The file lands in your downloads.</span></li>
+      </ol>
+    </section>
+  </main>
+
+  <footer>
+    <p data-i18n="footer">Free and open source. No ads, no tracking, nothing stored.</p>
+    <p data-i18n="legal">Please only save content you have the right to download.</p>
+    <p class="credits">
+      <span data-i18n="poweredBy">Powered by</span> <a href="https://github.com/MohamedSawahZC" rel="author">Mohamed Sawah</a>
+      <span aria-hidden="true">/</span>
+      <a href="https://github.com/MohamedSawahZC/savelink" data-i18n="source">Source code</a>
+    </p>
+  </footer>
+
+  <iframe id="sink" name="sink" title="download" hidden></iframe>
+</body>
+</html>
