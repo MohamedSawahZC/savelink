@@ -28,6 +28,14 @@ python -m venv .venv
 .venv/bin/pytest
 ```
 
+## Deploy it free on Render
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/MohamedSawahZC/savelink)
+
+Or, in the Render dashboard, choose **New → Blueprint** and pick this repo. `render.yaml` sets up a free web service in Frankfurt that redeploys on every push to `main`.
+
+The free plan sleeps after 15 minutes with no visitors, and the next visit takes about a minute to wake it. It has 512 MB of RAM, so `render.yaml` allows 2 downloads at once.
+
 ## Host it for others
 
 Put the container behind a reverse proxy with HTTPS (Caddy, Nginx or Cloudflare).

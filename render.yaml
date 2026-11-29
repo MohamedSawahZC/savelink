@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: savelink
+    runtime: docker
+    plan: free
+    region: frankfurt
+    autoDeployTrigger: commit
+    healthCheckPath: /api/locale
+    envVars:
+      - key: TRUST_PROXY
+        value: "1"
+      - key: MAX_CONCURRENT_DOWNLOADS
+        value: "2"
